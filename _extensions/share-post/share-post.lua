@@ -47,7 +47,7 @@ end
 
 local boxPackages = {
     "tcolorbox",
-    "fontawesome5"
+    "fontawesome6"
 }
 
 local threads = {
@@ -65,7 +65,7 @@ local threads = {
         end,
         latex = function(urlData)
             return {
-                block=makeBox("Click to view embedded Threads post.", urlData.url, "\\faShareSquare", "black"),
+                block=makeBox("Click to view embedded Threads post.", urlData.url, "\\faShareFromSquare", "black"),
                 [kUsePackages] = boxPackages
             }
         end,
@@ -106,7 +106,8 @@ local instagram = {
 
 local twitter = {
     canHandle = function(urlData)
-        return urlData.base:find("twitter.com")
+        return urlData.base:find("twitter.com", 1, true)
+            or urlData.base:find("x.com", 1, true)
     end,
     handle = {
         html = function(urlData)
@@ -118,13 +119,13 @@ local twitter = {
         end,
         latex = function(urlData)
             return {
-                block=makeBox("Click to view embedded Twitter post.", urlData.url, "\\faTwitterSquare", "ProcessBlue"),
+                block=makeBox("Click to view this post on X.", urlData.url, "\\faSquareXTwitter", "ProcessBlue"),
                 [kUsePackages] = boxPackages
             }
         end,
         other = function(urlData)
             return {
-                block=pandoc.Link("Click to view embedded Twitter post.", urlData.url)
+                block=pandoc.Link("Click to view this post on X.", urlData.url)
             }
         end
     }
@@ -147,7 +148,7 @@ local pinterest = {
         end,
         latex = function(urlData)
             return {
-                block=makeBox("Click to view embedded Pinterest post.", urlData.url, "\\faPinterestSquare", "red"),
+                block=makeBox("Click to view embedded Pinterest post.", urlData.url, "\\faSquarePinterest", "red"),
                 [kUsePackages] = boxPackages
             }
         end,

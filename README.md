@@ -28,7 +28,7 @@ Share-post currently supports the following services, and should generate a form
 - Threads
 - Instagram
 - Pinterest
-- Twitter
+- X / Twitter (`x.com` and `twitter.com` URLs)
 
 ## Example
 
